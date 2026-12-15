@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Oportunidad por distrito | AI Fácil</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17251f;
+      --muted: #5f6e66;
+      --paper: #f5f7f4;
+      --card: #fff;
+      --line: #dfe7e1;
+      --green: #176b4b;
+      --green-soft: #e8f4ed;
+      --red: #b4232d;
+      --red-soft: #fff0ef;
+      --yellow: #8a5a00;
+      --yellow-soft: #fff5d9;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, select { font: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero { padding: 42px 0 26px; }
+    .eyebrow { margin: 0 0 10px; color: var(--green); font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.06; letter-spacing: -.045em; }
+    .intro { max-width: 720px; margin: 15px 0 0; color: var(--muted); font-size: 1.04rem; line-height: 1.65; }
+    .status { margin: 20px 0 0; color: var(--muted); font-size: .9rem; }
+    .status.error { padding: 14px 16px; border: 1px solid #efc2c1; border-radius: 12px; background: var(--red-soft); color: #85212a; }
+    .status[hidden] { display: none; }
+    .section { margin: 22px 0 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); letter-spacing: -.025em; }
+    .section-note { margin: 6px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card, .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: 0 5px 18px rgb(21 48 34 / 4%); }
+    .card { min-height: 132px; padding: 20px; }
+    .card-label { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .card-value { margin: 16px 0 0; font-size: clamp(1.8rem, 3vw, 2.45rem); font-weight: 760; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .card.red .card-value { color: var(--red); }
+    .panel { padding: 22px; }
+    .chart { display: grid; gap: 13px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .bar-row { display: grid; grid-template-columns: minmax(118px, 190px) minmax(50px, 1fr) auto; align-items: center; gap: 12px; }
+    .bar-name { overflow: hidden; color: #34463c; font-size: .9rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 13px; overflow: hidden; border-radius: 999px; background: #edf1ed; }
+    .bar-fill { width: var(--bar-width); height: 100%; min-width: 3px; border-radius: inherit; background: linear-gradient(90deg, #c83b42, #e87969); }
+    .bar-value { color: #34463c; font-size: .82rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0 12px; }
+    .toolbar label { color: var(--muted); font-size: .9rem; font-weight: 650; }
+    select { min-height: 42px; min-width: 150px; padding: 8px 36px 8px 12px; border: 1px solid #bdcbc1; border-radius: 10px; background: #fff; color: var(--ink); }
+    select:focus-visible, a:focus-visible { outline: 3px solid #75b89a; outline-offset: 2px; }
+    .table-wrap { width: 100%; max-width: 100%; min-width: 0; overflow: auto; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 13px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; }
+    caption { padding: 12px 14px; color: var(--muted); text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e8eee9; text-align: left; }
+    th { position: sticky; top: 0; background: #f3f7f3; color: #405148; font-size: .77rem; letter-spacing: .035em; text-transform: uppercase; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbf8; }
+    .numeric { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
+    .badge.red { background: var(--red-soft); color: #8e2029; }
+    .badge.yellow { background: var(--yellow-soft); color: #704900; }
+    .badge.green { background: var(--green-soft); color: #165b3e; }
+    .empty { padding: 20px; color: var(--muted); text-align: center; }
+    footer { margin: 28px 0 0; padding: 20px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; line-height: 1.65; }
+    footer p { margin: 5px 0; }
+    .loading-dot { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite alternate; }
+    @keyframes pulse { to { opacity: .3; } }
+
+    @media (max-width: 640px) {
+      .page { width: min(100% - 28px, 540px); }
+      .hero { padding: 30px 0 20px; }
+      .intro { font-size: .96rem; }
+      .cards { grid-template-columns: 1fr; gap: 10px; }
+      .card { display: flex; min-height: 88px; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; }
+      .card-value { margin: 0; font-size: 1.65rem; text-align: right; }
+      .section { margin-top: 18px; }
+      .panel { padding: 16px 13px; }
+      .bar-row { grid-template-columns: minmax(82px, 112px) minmax(35px, 1fr) auto; gap: 8px; }
+      .bar-name { font-size: .8rem; }
+      .bar-value { font-size: .75rem; }
+      .bar-track { height: 11px; }
+      .toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
+      select { width: 100%; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 730px; }
+      th, td { padding: 11px 10px; }
+      footer { margin-top: 22px; padding-bottom: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+  </style>
+  <!-- config.js contiene la URL y la clave publicable; no se copia ninguna clave aquí. -->
+  <script src="./config.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">AI Fácil · Lima Metropolitana y Callao</p>
+      <h1>¿Dónde está el público potencial de AI Fácil?</h1>
+      <p class="intro">Explora cuántas personas podrían interesarse en la oferta por distrito, cómo se compara con los clientes actuales y qué zonas presentan mayor oportunidad.</p>
+      <p id="status" class="status" role="status" aria-live="polite"><span class="loading-dot" aria-hidden="true"></span>Cargando datos de Supabase…</p>
+    </header>
+
+    <section class="section" aria-labelledby="resumen-title">
+      <div class="section-heading"><div><h2 id="resumen-title">Panorama general</h2><p class="section-note">Totales de los distritos incluidos en la vista.</p></div></div>
+      <div class="cards" aria-live="polite">
+        <article class="card"><p class="card-label">Público potencial total</p><p id="total-potential" class="card-value">—</p></article>
+        <article class="card"><p class="card-label">Clientes totales</p><p id="total-clients" class="card-value">—</p></article>
+        <article class="card red"><p class="card-label">Distritos con oportunidad 🔴</p><p id="red-districts" class="card-value">—</p></article>
+      </div>
+    </section>
+
+    <section class="section panel" aria-labelledby="chart-title">
+      <div class="section-heading"><div><h2 id="chart-title">10 distritos con más público potencial</h2><p class="section-note">Solo distritos en rojo, ordenados por tamaño estimado del público.</p></div></div>
+      <ol id="chart" class="chart" aria-label="Gráfico de barras horizontales"></ol>
+    </section>
+
+    <section class="section" aria-labelledby="table-title">
+      <div class="section-heading"><div><h2 id="table-title">Detalle por distrito</h2><p class="section-note">Ordenado por penetración de menor a mayor.</p></div></div>
+      <div class="toolbar">
+        <label for="province-filter">Filtrar por provincia</label>
+        <select id="province-filter">
+          <option value="Todas">Todas</option>
+          <option value="Lima">Lima</option>
+          <option value="Callao">Callao</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption id="table-caption">Distritos de Lima Metropolitana y Callao</caption>
+          <thead><tr><th scope="col">Distrito</th><th scope="col">Provincia</th><th scope="col" class="numeric">Público potencial</th><th scope="col" class="numeric">Clientes</th><th scope="col" class="numeric">Penetración / 10 mil</th><th scope="col">Semáforo</th></tr></thead>
+          <tbody id="district-rows"><tr><td class="empty" colspan="6">Esperando datos…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Fuente:</strong> Censos Nacionales de Población y Vivienda 2025, INEI.</p>
+      <p><strong>Datos de clientes:</strong> sintéticos; no corresponden a personas reales.</p>
+      <p><strong>Supuesto del público potencial:</strong> población de 15 años a más multiplicada por el porcentaje de hogares con internet fijo. Es una estimación para orientar la exploración, no un conteo de personas interesadas.</p>
+      <p><strong>Semáforo por tercil:</strong> 1 = 🔴 oportunidad · 2 = 🟡 por reforzar · 3 = 🟢 cubierto.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Formatea cantidades según el uso habitual en Perú.
+    const numberFormat = new Intl.NumberFormat("es-PE", { maximumFractionDigits: 0 });
+    const decimalFormat = new Intl.NumberFormat("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    let districts = [];
+
+    function number(value) {
+      if (value === null || value === undefined || value === "") return null;
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function statusFor(tercil) {
+      const tier = Number(tercil);
+      if (tier === 1) return { label: "Oportunidad", icon: "🔴", className: "red" };
+      if (tier === 2) return { label: "Por reforzar", icon: "🟡", className: "yellow" };
+      if (tier === 3) return { label: "Cubierto", icon: "🟢", className: "green" };
+      return { label: "Sin clasificar", icon: "⚪", className: "" };
+    }
+
+    function metric(row) {
+      return number(row.penetracion_x10mil);
+    }
+
+    function renderSummary(rows) {
+      const potential = rows.reduce((sum, row) => sum + (number(row.publico_potencial) || 0), 0);
+      const clients = rows.reduce((sum, row) => sum + (number(row.clientes) || 0), 0);
+      const redCount = rows.filter(row => Number(row.tercil) === 1).length;
+      document.querySelector("#total-potential").textContent = numberFormat.format(potential);
+      document.querySelector("#total-clients").textContent = numberFormat.format(clients);
+      document.querySelector("#red-districts").textContent = numberFormat.format(redCount);
+    }
+
+    // Dibuja las barras como elementos HTML con anchos CSS proporcionales.
+    function renderChart(rows) {
+      const chart = document.querySelector("#chart");
+      const red = rows.filter(row => Number(row.tercil) === 1)
+        .sort((a, b) => (number(b.publico_potencial) || 0) - (number(a.publico_potencial) || 0))
+        .slice(0, 10);
+      chart.replaceChildren();
+      if (!red.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "La vista no contiene distritos en el tercil rojo.";
+        chart.append(empty);
+        return;
+      }
+      const max = Math.max(...red.map(row => number(row.publico_potencial) || 0), 1);
+      red.forEach(row => {
+        const value = number(row.publico_potencial) || 0;
+        const item = document.createElement("li");
+        item.className = "bar-row";
+        const name = document.createElement("span");
+        name.className = "bar-name";
+        name.textContent = row.distrito || "Distrito sin nombre";
+        const track = document.createElement("span");
+        track.className = "bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "bar-fill";
+        fill.style.setProperty("--bar-width", `${Math.max(value / max * 100, 1)}%`);
+        track.append(fill);
+        const amount = document.createElement("span");
+        amount.className = "bar-value";
+        amount.textContent = numberFormat.format(value);
+        item.append(name, track, amount);
+        chart.append(item);
+      });
+    }
+
+    // Aplica el filtro y conserva los valores nulos de penetración al final.
+    function renderTable() {
+      const province = document.querySelector("#province-filter").value;
+      const rows = districts.filter(row => province === "Todas" || row.provincia === province)
+        .sort((a, b) => {
+          const left = metric(a), right = metric(b);
+          if (left === null && right === null) return String(a.distrito).localeCompare(String(b.distrito), "es");
+          if (left === null) return 1;
+          if (right === null) return -1;
+          return left - right;
+        });
+      const body = document.querySelector("#district-rows");
+      body.replaceChildren();
+      document.querySelector("#table-caption").textContent = `${rows.length} distritos · provincia: ${province}`;
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.className = "empty";
+        td.colSpan = 6;
+        td.textContent = "No hay distritos para este filtro.";
+        tr.append(td);
+        body.append(tr);
+        return;
+      }
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        const badge = statusFor(row.tercil);
+        const cells = [
+          { value: row.distrito || "—" },
+          { value: row.provincia || "—" },
+          { value: numberFormat.format(number(row.publico_potencial) || 0), numeric: true },
+          { value: numberFormat.format(number(row.clientes) || 0), numeric: true },
+          { value: metric(row) === null ? "—" : decimalFormat.format(metric(row)), numeric: true },
+        ];
+        cells.forEach(cell => {
+          const td = document.createElement("td");
+          if (cell.numeric) td.className = "numeric";
+          td.textContent = cell.value;
+          tr.append(td);
+        });
+        const statusCell = document.createElement("td");
+        const badgeElement = document.createElement("span");
+        badgeElement.className = `badge ${badge.className}`.trim();
+        badgeElement.textContent = `${badge.icon} ${badge.label}`;
+        statusCell.append(badgeElement);
+        tr.append(statusCell);
+        body.append(tr);
+      });
+    }
+
+    // Lee solo la vista pública mediante la URL y la clave publicable de config.js.
+    async function loadDistricts() {
+      const status = document.querySelector("#status");
+      try {
+        if (typeof SUPABASE_URL === "undefined" || typeof SUPABASE_PUBLISHABLE_KEY === "undefined") {
+          throw new Error("No se encontró la configuración. Revisa que config.js defina SUPABASE_URL y SUPABASE_PUBLISHABLE_KEY.");
+        }
+        const endpoint = new URL("/rest/v1/oportunidad_distrito?select=*", SUPABASE_URL);
+        const response = await fetch(endpoint, {
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        });
+        if (!response.ok) {
+          const detail = await response.text();
+          let databaseError = {};
+          try { databaseError = JSON.parse(detail); } catch { /* La respuesta también puede ser texto plano. */ }
+          if (databaseError.code === "42501" && String(databaseError.message).includes("permission denied for view")) {
+            throw new Error("Supabase deniega la lectura de oportunidad_distrito. En SQL Editor ejecuta: GRANT SELECT ON public.oportunidad_distrito TO anon, authenticated; luego recarga esta página.");
+          }
+          throw new Error(`Supabase respondió ${response.status}. ${databaseError.message || detail || "Verifica la vista y sus permisos RLS."}`);
+        }
+        const result = await response.json();
+        if (!Array.isArray(result) || result.length === 0) {
+          throw new Error("La vista oportunidad_distrito respondió sin filas. Comprueba que tenga los 50 distritos.");
+        }
+        districts = result;
+        renderSummary(districts);
+        renderChart(districts);
+        renderTable();
+        status.hidden = true;
+      } catch (error) {
+        status.classList.add("error");
+        status.textContent = `No se pudieron cargar los datos. ${error instanceof Error ? error.message : "Revisa tu conexión e inténtalo de nuevo."}`;
+      }
+    }
+
+    document.querySelector("#province-filter").addEventListener("change", renderTable);
+    loadDistricts();
+  </script>
+</body>
+</html>
+
